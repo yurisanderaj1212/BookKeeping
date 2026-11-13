@@ -21,8 +21,9 @@ export default function robots(): MetadataRoute.Robots {
           '/es/cookies',
           '/es/refunds',
         ],
-        // Bloquear rutas protegidas — no deben aparecer en Google
+        // Bloquear rutas protegidas y rutas que no deben indexarse
         disallow: [
+          // App protegida
           '/dashboard',
           '/transactions',
           '/accounts',
@@ -43,9 +44,18 @@ export default function robots(): MetadataRoute.Robots {
           '/es/employees',
           '/es/plaid-oauth',
           '/es/subscribe',
+          // Auth (no indexar formularios de login/register)
+          '/auth/',
+          '/es/auth/',
+          // API y assets internos
           '/api/',
           '/_next/',
           '/auth/callback',
+          // URLs con query params o hashes que Google malinterpreta
+          '/*?*',
+          '/*.ico$',
+          '/*.png$',
+          '/*.svg$',
         ],
       },
     ],

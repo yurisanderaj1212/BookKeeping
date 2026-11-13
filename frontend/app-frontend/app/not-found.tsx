@@ -1,4 +1,10 @@
 import Link from 'next/link'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Página no encontrada — Chill Numbers',
+  robots: { index: false, follow: false },
+}
 
 export default function NotFound() {
   return (
@@ -6,9 +12,11 @@ export default function NotFound() {
       <div className="text-center max-w-md">
         {/* Logo */}
         <div className="flex items-center justify-center gap-2.5 mb-8">
-          <div className="w-10 h-10 bg-primary-500 rounded-xl flex items-center justify-center">
-            <span className="text-white font-bold text-lg">CN</span>
-          </div>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width={40} height={40} aria-hidden="true">
+            <rect width="100" height="100" rx="16" ry="16" fill="#2a9d9c" />
+            <text x="8" y="40" fontFamily="Arial,Helvetica,sans-serif" fontWeight="700" fontSize="19" fill="white" dominantBaseline="middle">Chill</text>
+            <text x="8" y="68" fontFamily="Arial,Helvetica,sans-serif" fontWeight="700" fontSize="19" fill="white" dominantBaseline="middle">Numbers</text>
+          </svg>
           <span className="text-xl font-bold text-gray-900 dark:text-gray-100">Chill Numbers</span>
         </div>
 
@@ -23,16 +31,16 @@ export default function NotFound() {
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Link
-            href="/dashboard"
+            href="/"
             className="bg-primary-500 hover:bg-primary-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors"
           >
-            Ir al Dashboard
+            Página de inicio
           </Link>
           <Link
-            href="/"
+            href="/auth/login"
             className="border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 px-6 py-3 rounded-lg font-semibold transition-colors"
           >
-            Página de inicio
+            Iniciar sesión
           </Link>
         </div>
       </div>
